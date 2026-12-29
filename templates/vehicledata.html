@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Insurance Prediction</title>
+    <!-- Corrected the CSS path -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Vehicle Insurance Prediction</h1>
+
+        <form method="post" action="/">
+            <label for="Gender">Gender:</label>
+            <select id="Gender" name="Gender" required>
+                <option value="" disabled selected>Select</option>
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+            </select>
+
+            <label for="Age">Age:</label>
+            <input type="number" id="Age" name="Age" min="18" max="100" step="1" placeholder="18 to 100" required>
+
+            <label for="Driving_License">Driving License:</label>
+            <select id="Driving_License" name="Driving_License" required>
+                <option value="" disabled selected>Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <label for="Region_Code">Region Code:</label>
+            <input type="number" id="Region_Code" name="Region_Code" min="0" max="52" step="1" placeholder="0 to 52" required>
+
+            <label for="Previously_Insured">Previously Insured:</label>
+            <select id="Previously_Insured" name="Previously_Insured" required>
+                <option value="" disabled selected>Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <label for="Annual_Premium">Annual Premium:</label>
+            <input type="number" id="Annual_Premium" name="Annual_Premium" min="2630" max="600000" step="0.01" placeholder="2630 to 600000" required>
+
+            <label for="Policy_Sales_Channel">Policy Sales Channel:</label>
+            <input type="number" id="Policy_Sales_Channel" name="Policy_Sales_Channel" min="1" max="163" step="1" placeholder="1 to 163" required>
+
+            <label for="Vintage">Vintage (days as customer):</label>
+            <input type="number" id="Vintage" name="Vintage" min="0" max="365" step="1" placeholder="Days, 0 to 365" required>
+
+            <label for="Vehicle_Age_lt_1_Year">Vehicle Age &lt; 1 Year:</label>
+            <select id="Vehicle_Age_lt_1_Year" name="Vehicle_Age_lt_1_Year" required>
+                <option value="" disabled selected>Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <label for="Vehicle_Age_gt_2_Years">Vehicle Age &gt; 2 Years:</label>
+            <select id="Vehicle_Age_gt_2_Years" name="Vehicle_Age_gt_2_Years" required>
+                <option value="" disabled selected>Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <label for="Vehicle_Damage_Yes">Vehicle Damage:</label>
+            <select id="Vehicle_Damage_Yes" name="Vehicle_Damage_Yes" required>
+                <option value="" disabled selected>Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        <form method="get" action="/train">
+            <button type="submit" class="train-button">Train Model</button>
+        </form>
+
+        {% if context %}
+            <div class="result">
+                <h2>Result: {{ context }}</h2>
+            </div>
+        {% endif %}
+    </div>
+    <script>
+        // A vehicle cannot be both under 1 year and over 2 years old
+        const newCar = document.getElementById("Vehicle_Age_lt_1_Year");
+        const oldCar = document.getElementById("Vehicle_Age_gt_2_Years");
+        function checkVehicleAge() {
+            const clash = newCar.value === "1" && oldCar.value === "1";
+            oldCar.setCustomValidity(clash ? "Vehicle cannot be both under 1 year and over 2 years old." : "");
+        }
+        newCar.addEventListener("change", checkVehicleAge);
+        oldCar.addEventListener("change", checkVehicleAge);
+    </script>
+</body>
+</html>
